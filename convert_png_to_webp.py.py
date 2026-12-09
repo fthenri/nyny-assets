@@ -3,12 +3,14 @@ from PIL import Image
 
 DELETAR_PNG = True
 
+pastas_com_webp = {p.parent for p in Path(".").rglob("*") if p.is_file() and p.suffix.lower() == ".webp"}  # alterado: mapeia pastas que já possuem .webp antes de converter
+
 convertidos = 0
 for arquivo in sorted(Path(".").rglob("*")):
     if not arquivo.is_file() or arquivo.suffix.lower() != ".png":
         continue
     pasta = arquivo.parent.name
-    if not (pasta.isdigit() and 0 <= int(pasta) <= 40):
+    if not pasta.isdigit() or arquivo.parent in pastas_com_webp:  # alterado: remove teto <= 40 e pula pastas que já têm .webp
         continue
 
     stem = arquivo.stem
